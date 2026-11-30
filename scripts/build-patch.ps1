@@ -8,7 +8,7 @@
 # (Morphe Manager on Android), plus one extension DEX per feature.
 [CmdletBinding()]
 param(
-    [string]$Version = '1.0'
+    [string]$Version = '1.1'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -112,7 +112,7 @@ Copy-Item (Join-Path $classesDir 'META-INF\main.kotlin_module') $metaDir -Force
 
 $timestamp = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
 $manifest = @"
-Manifest-Version: 1.0
+Manifest-Version: 1.1
 Name: Simon Morphe Patches
 Description: Morphe patches for KICK (Android TV) and Twitch (Android TV) - Simon (Simon's Patch Settings, EMOTES, CHAT SIZE, CHAT TEXT SIZE, EXPAND CHAT, HIDE PINNED, SKIP 18+ WARNING, STOP ON MINIMIZE, DEFAULT HOME DESTINATION, CHAT BACKGROUND, DEFAULT SPLIT VIEW, AD BLOCK, AMOLED and DEFAULT HOME TAB)
 Version: $Version

@@ -60,7 +60,7 @@ $headers = @{
     Accept        = 'application/vnd.github+json'
 }
 $tag = "v$Version"
-$releaseName = "Simon Morphe Patches $Version"
+$releaseName = "$Version"
 
 $release = $null
 $body = @{

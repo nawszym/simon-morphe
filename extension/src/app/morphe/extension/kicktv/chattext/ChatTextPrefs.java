@@ -100,7 +100,7 @@ public final class ChatTextPrefs {
 
     /** Line height that goes with the selected option. */
     private static int lineHeightSpFor(int sizeSp) {
-        return sizeSp == SIZE_TWITCH ? 20 : STOCK_LINE_HEIGHT_SP;
+        return sizeSp == SIZE_TWITCH ? 28 : STOCK_LINE_HEIGHT_SP;
     }
 
     /**

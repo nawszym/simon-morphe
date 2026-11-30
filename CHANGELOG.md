@@ -3,6 +3,13 @@
 Release notes for the **Simon Morphe Patches** bundle. Morphe Manager reads this
 file from the repository and shows entries newer than the installed bundle.
 
+## 1.1 (2026-11-30)
+
+### 🐛 Bug Fixes
+
+* **KICK: Live Streaming - EMOTES:** Fixed animation speed of emotes, and positioning on chat
+* **Twitch (Android TV) - EMOTES:** Fixes problem with emotes loading. Finally proper (wide) emotes scalling.
+
 ## 1.0 (2026-11-29)
 
 ### ✨ New Features

@@ -308,13 +308,13 @@ Prerequisites: JDK 21 (`tools/jdk21/` or `java` on `PATH`), bare `javac` on
 From the repository root:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts\build-patch.ps1 -Version 1.0
-powershell -ExecutionPolicy Bypass -File scripts\build-kick-apk.ps1 -Version 1.0
-powershell -ExecutionPolicy Bypass -File scripts\build-twitch-apk.ps1 -Version 1.0
-powershell -ExecutionPolicy Bypass -File scripts\generate-patches-list.ps1 -Version 1.0
-powershell -ExecutionPolicy Bypass -File scripts\prepare-remote.ps1 -Owner nawszym -Repo simon-morphe -Version 1.0
-powershell -ExecutionPolicy Bypass -File scripts\publish-remote.ps1 -Owner nawszym -Repo simon-morphe -Version 1.0
-powershell -ExecutionPolicy Bypass -File scripts\publish-release.ps1 -Owner nawszym -Repo simon-morphe -Version 1.0
+powershell -ExecutionPolicy Bypass -File scripts\build-patch.ps1 -Version 1.1
+powershell -ExecutionPolicy Bypass -File scripts\build-kick-apk.ps1 -Version 1.1
+powershell -ExecutionPolicy Bypass -File scripts\build-twitch-apk.ps1 -Version 1.1
+powershell -ExecutionPolicy Bypass -File scripts\generate-patches-list.ps1 -Version 1.1
+powershell -ExecutionPolicy Bypass -File scripts\prepare-remote.ps1 -Owner nawszym -Repo simon-morphe -Version 1.1
+powershell -ExecutionPolicy Bypass -File scripts\publish-remote.ps1 -Owner nawszym -Repo simon-morphe -Version 1.1
+powershell -ExecutionPolicy Bypass -File scripts\publish-release.ps1 -Owner nawszym -Repo simon-morphe -Version 1.1
 ```
 
 APK builders sign with a generated keystore (`alias morphe`, password
@@ -353,7 +353,7 @@ Then, in order:
 
 ### Changelog format Morphe understands
 
-- One release per heading: `## 1.0 (2026-11-29)`; the date is mandatory.
+- One release per heading: `## 1.1 (2026-11-30)`; the date is mandatory.
 - Sections use `### ✨ New Features`, `### 🐛 Bug Fixes`, `### ⚡ Performance`,
   `### 📝 Other`.
 - One bullet per change, scoped with an app name and an ASCII hyphen, e.g.
@@ -455,4 +455,4 @@ history or renames; describe the current state only.
 
 ---
 
-*Last review: bundle version 1.0, Morphe Desktop 2.1.1, KICK 1.9.0, Twitch 13.0.0.2.*
+*Last review: bundle version 1.1, Morphe Desktop 2.1.1, KICK 1.9.0, Twitch 13.0.0.2.*

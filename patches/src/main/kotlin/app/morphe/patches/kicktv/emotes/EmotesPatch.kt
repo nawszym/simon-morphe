@@ -12,6 +12,7 @@ import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patches.kicktv.KICK_TV
 import app.morphe.patches.kicktv.settings.settingsPatch
+import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/kicktv/emotes/"
@@ -147,6 +148,27 @@ private object EmoteUrlFingerprint : Fingerprint(
     ),
 )
 
+/**
+ * KICK animates chat emotes itself: `uc2.g` posts a tick every 50 ms and
+ * `uc2.c` redraws the current frame into a bitmap. That 20 fps ticker makes
+ * third-party animated emotes (7TV WebP) play noticeably too slow. The delay
+ * is the `const-wide/16` immediately before the Handler.postDelayed call.
+ */
+private object EmoteTickFingerprint : Fingerprint(
+    definingClass = "Luc2;",
+    name = "g",
+    parameters = listOf("Ljava/lang/String;", "Lsc2;"),
+    returnType = "V",
+    filters = listOf(
+        methodCall(
+            definingClass = "Landroid/os/Handler;",
+            name = "postDelayed",
+            parameters = listOf("Ljava/lang/Runnable;", "J"),
+            returnType = "Z",
+        ),
+    ),
+)
+
 /** Channel response, used to learn the KICK channel currently being watched. */
 private object ChannelResponseFingerprint : Fingerprint(
     definingClass =
@@ -226,15 +248,13 @@ val emotesPatch = patch(
             )
         }
 
-        // Third-party emotes: the two unique float constants that size the
-        // inline-content placeholder and the small-emote variant.
+        // Third-party emotes use the same 1.6x scaling as KICK's own emotes.
+        // Keep the const instruction: it is what upgrades the register from
+        // its previous type to float for the verifier.
         for (fp in listOf(ThirdPartyEmoteSizeFingerprint, SmallEmoteSizeFingerprint)) {
             fp.apply {
                 val index = instructionMatches[0].index
                 val register = method.getInstruction<OneRegisterInstruction>(index).registerA
-                // Keep the const instruction: it is what upgrades the register
-                // from its previous type to float for the verifier. Insert the
-                // scaling right after it instead of replacing it.
                 method.addInstructions(
                     index + 1,
                     """
@@ -283,6 +303,20 @@ val emotesPatch = patch(
                 "invoke-static {v4, v0, p1}, ${EXTENSION_CLASS}EmoteUrlResolver;->" +
                     "resolve(Landroid/content/Context;I[Ljava/lang/Object;)Ljava/lang/String;",
             )
+        }
+
+        EmoteTickFingerprint.apply {
+            val callIndex = instructionMatches[0].index
+            var patched = false
+            for (i in callIndex - 1 downTo maxOf(0, callIndex - 6)) {
+                if (method.getInstruction(i).opcode == Opcode.CONST_WIDE_16) {
+                    val register = method.getInstruction<OneRegisterInstruction>(i).registerA
+                    method.replaceInstruction(i, "const-wide/16 v$register, 0x10")
+                    patched = true
+                    break
+                }
+            }
+            require(patched) { "Could not find the emote animation tick delay" }
         }
 
         // Hand the channel response (slug + KICK user id) to the extension so

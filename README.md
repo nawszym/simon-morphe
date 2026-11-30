@@ -2,7 +2,7 @@
 
 # Simon - Android TV - Morphe Patches
 
-**One Morphe bundle for KICK TV and Twitch TV · version 1.0**
+**One Morphe bundle for KICK TV and Twitch TV · version 1.1**
 
 [![Morphe](https://img.shields.io/badge/Morphe-patch%20bundle-9146FF)](https://morphe.software/)
 [![KICK](https://img.shields.io/badge/KICK-1.9.0-53FC18)](https://kick.com/)
@@ -100,18 +100,18 @@ $env:PATH = "tools\jdk21\bin;tools\kotlinc\bin;" + $env:PATH
 $env:ANDROID_HOME = "tools\android-sdk"
 
 # Build the bundle only
-powershell -ExecutionPolicy Bypass -File scripts\build-patch.ps1 -Version 1.0
+powershell -ExecutionPolicy Bypass -File scripts\build-patch.ps1 -Version 1.1
 
 # Build bundle plus patched, signed APKs
-powershell -ExecutionPolicy Bypass -File scripts\build-kick-apk.ps1 -Version 1.0
-powershell -ExecutionPolicy Bypass -File scripts\build-twitch-apk.ps1 -Version 1.0
+powershell -ExecutionPolicy Bypass -File scripts\build-kick-apk.ps1 -Version 1.1
+powershell -ExecutionPolicy Bypass -File scripts\build-twitch-apk.ps1 -Version 1.1
 
 # Regenerate metadata and staging files
-powershell -ExecutionPolicy Bypass -File scripts\generate-patches-list.ps1 -Version 1.0
-powershell -ExecutionPolicy Bypass -File scripts\prepare-remote.ps1 -Owner nawszym -Repo simon-morphe -Version 1.0
+powershell -ExecutionPolicy Bypass -File scripts\generate-patches-list.ps1 -Version 1.1
+powershell -ExecutionPolicy Bypass -File scripts\prepare-remote.ps1 -Owner nawszym -Repo simon-morphe -Version 1.1
 ```
 
-The bundle is written to `dist/SimonMorphe-1.0.mpp`. The versioned copy at the
+The bundle is written to `dist/SimonMorphe-1.1.mpp`. The versioned copy at the
 repository root is the one tracked by git.
 
 ## Repository layout
@@ -131,7 +131,7 @@ assets/                    app icons
 patches-list.json          generated patch metadata
 patches-bundle.json        hand-maintained bundle manifest
 CHANGELOG.md               release notes read by Morphe Manager
-SimonMorphe-1.0.mpp        tracked bundle
+SimonMorphe-1.1.mpp        tracked bundle
 LICENSE                    GPLv3
 ```
 
